@@ -1,0 +1,8 @@
+pandas>=2.0
+numpy>=1.24
+pyarrow>=14        # needed by NSEDATA4ME's loader
+fastapi>=0.110
+uvicorn>=0.29
+tzdata            # time zones on Windows (zoneinfo has no system database there)
+# optional, only for ops.selfcheck to use FastAPI's real TestClient instead of the built-in stand-in:
+# httpx>=0.27   (newer Starlette versions ask for `httpx2` instead; the self-check works without either)

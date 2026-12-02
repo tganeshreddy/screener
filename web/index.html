@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nse-screener</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>nse-screener</strong>
+  <nav>
+    <button data-view="screener" class="tab">Screener</button>
+    <button data-view="scans" class="tab">Saved scans</button>
+  </nav>
+  <span id="status" class="muted"></span>
+</header>
+<main id="app"></main>
+<div id="toast" hidden></div>
+<div id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong id="modal-title"></strong>
+      <span id="modal-tf"></span>
+      <a id="modal-tv" target="_blank" rel="noopener">TradingView ↗</a>
+      <button id="modal-close">✕</button>
+    </div>
+    <div id="modal-info" class="muted"></div>
+    <div id="chart"></div>
+  </div>
+</div>
+<!-- charts only; if the CDN is unreachable the tables still work -->
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

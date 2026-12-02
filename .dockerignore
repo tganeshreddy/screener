@@ -1,0 +1,6 @@
+.git
+NSEDATA4ME
+data
+__pycache__
+*.pyc
+.env

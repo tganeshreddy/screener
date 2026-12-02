@@ -1,0 +1,30 @@
+# docker compose up -d --build
+# Needs: ./.env (copy .env.example) and a clone of NSEDATA4ME next to this file:
+#   git clone https://github.com/ancap97/NSEDATA4ME.git
+services:
+  scheduler:                       # nightly: worker -> detectors -> scans -> alerts
+    build: .
+    command: >
+      sh -c "if [ -f /opt/NSEDATA4ME/requirements.txt ]; then pip install -q -r /opt/NSEDATA4ME/requirements.txt; fi;
+             python -m ops.scheduler"
+    env_file: .env
+    environment:
+      NSE_REPO: /opt/NSEDATA4ME
+      NSE_PYTHON: python
+      DB_PATH: /app/data/screener.db
+    volumes:
+      - ./data:/app/data
+      - ./NSEDATA4ME:/opt/NSEDATA4ME
+    restart: unless-stopped
+
+  api:                             # UI + REST API on http://127.0.0.1:8000
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      DB_PATH: /app/data/screener.db
+    ports:
+      - "127.0.0.1:8000:8000"      # localhost only; expose via Tailscale/WireGuard, not the open internet
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
